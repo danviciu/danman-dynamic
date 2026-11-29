@@ -1,0 +1,152 @@
+/* Asezarea in panoul de previzualizare. Culorile, butoanele si cardurile vin din /admin/site.css. */
+body {
+  padding: 0;
+}
+
+.pv-header {
+  position: static;
+  padding: 0.8rem 1.2rem;
+}
+
+.pv-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+
+.pv-page {
+  display: grid;
+  gap: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.pv-page h1 {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+}
+
+.pv-gallery {
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.pv-main {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: var(--bg);
+  border-radius: 10px;
+}
+
+.pv-empty {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  color: var(--muted);
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+}
+
+.pv-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 96px));
+  gap: 0.45rem;
+}
+
+.pv-thumbs img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.pv-lead {
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.pv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.pv-meta > div {
+  display: grid;
+}
+
+.pv-meta strong,
+.pv-price {
+  color: var(--accent);
+}
+
+.card-content > .cta-btn,
+.card-content > .chip {
+  width: fit-content;
+}
+
+.content-block {
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+
+.content-block h2 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.content-block ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.pv-section {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+.pv-card {
+  max-width: 280px;
+}
+
+.pv-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--bg);
+}
+
+.pv-eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.pv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.pv-cta {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.6rem;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(145deg, #1f1c17 0%, #3f2b1d 100%);
+}
+
+.pv-cta p {
+  color: #f3e6d8;
+}
+
+.pv-cta .cta-btn {
+  width: fit-content;
+}

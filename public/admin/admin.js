@@ -11,6 +11,13 @@
     return;
   }
 
+  // Previzualizarea: pornita pe ecrane mari, oprita pe telefon (formularul are nevoie de tot ecranul).
+  try {
+    if (!localStorage.getItem("cms.right-pane") || window.innerWidth < 900) {
+      localStorage.setItem("cms.right-pane", window.innerWidth < 900 ? "none" : "preview");
+    }
+  } catch (e) {}
+
   if (window.netlifyIdentity) {
     window.netlifyIdentity.on("login", function () {
       window.netlifyIdentity.close();

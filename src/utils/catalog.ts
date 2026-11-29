@@ -40,8 +40,9 @@ const cleanText = (value: string | undefined | null) =>
 /** Imparte un text lung in paragrafe (pentru afisare). */
 export const paragraphs = (value: string | undefined | null) =>
   cleanText(value)
-    .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s*\n\s*/g, " ").trim())
+    // un singur Enter in admin inseamna paragraf nou; "- " devine punct de lista
+    .split(/\n+/)
+    .map((p) => p.trim().replace(/^[-*]\s+/, "• "))
     .filter(Boolean);
 
 /** Rezumat automat (pentru carduri/Google) din descriere: prima propozitie, max ~160 caractere. */

@@ -47,10 +47,11 @@ collections:
     sortable_fields: ["title", "category", "price"]
     view_groups:
       - { label: "Categorie", field: "category" }
-    editor: { preview: false }
+    editor: { preview: true }
     fields:
       - label: "Poze"
         name: "images"
+        collapsed: false
         widget: "list"
         allow_add: true
         add_to_top: false
@@ -83,7 +84,7 @@ collections:
     slug: "{{slug}}"
     identifier_field: "title"
     summary: "{{title}} — {{category}}"
-    editor: { preview: false }
+    editor: { preview: true }
     fields:
       - { label: "Denumire", name: "title", widget: "string" }
       - label: "Categorie"
@@ -98,6 +99,7 @@ collections:
       - { label: "Ascuns (nu apare pe site)", name: "draft", widget: "boolean", default: false, required: false }
       - label: "Poze"
         name: "images"
+        collapsed: false
         widget: "list"
         summary: "{{fields.image}}"
         fields:
@@ -158,10 +160,11 @@ collections:
     identifier_field: "title"
     summary: "{{title}}"
     sortable_fields: ["title", "category"]
-    editor: { preview: false }
+    editor: { preview: true }
     fields:
       - label: "Poze"
         name: "images"
+        collapsed: false
         widget: "list"
         label_singular: "poză"
         summary: "{{fields.image}}"
@@ -192,7 +195,7 @@ collections:
     create: false
     slug: "{{slug}}"
     identifier_field: "title"
-    editor: { preview: false }
+    editor: { preview: true }
     fields:
       - { label: "Denumire", name: "title", widget: "string" }
       - label: "Categorie"
@@ -210,6 +213,7 @@ collections:
       - { label: "Ascuns (nu apare pe site)", name: "draft", widget: "boolean", default: false, required: false }
       - label: "Poze"
         name: "images"
+        collapsed: false
         widget: "list"
         summary: "{{fields.image}}"
         fields:
@@ -238,7 +242,7 @@ collections:
     public_folder: "/img/uploads/blog"
     create: true
     slug: "{{slug}}"
-    editor: { preview: false }
+    editor: { preview: true }
     fields:
       - { label: "Titlu", name: "title", widget: "string" }
       - { label: "Slug (adresa paginii)", name: "slug", widget: "string", required: false }
@@ -310,6 +314,7 @@ collections:
       - name: "home"
         label: "Prima pagină"
         file: "src/data/home.json"
+        editor: { preview: true }
         fields:
           - { label: "Titlu SEO", name: "seoTitle", widget: "string" }
           - { label: "Descriere SEO", name: "seoDesc", widget: "text" }

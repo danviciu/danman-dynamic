@@ -1,25 +1,347 @@
-/* Ajustari pentru folosirea panoului Decap CMS pe telefon si tableta. */
-@media (max-width: 800px) {
-  html,
-  body {
-    -webkit-text-size-adjust: 100%;
-  }
+/*
+ * Tema adminului: aceleasi culori, fonturi si carduri ca pe site.
+ * Variabilele (--bg, --accent...) vin din /admin/cards.css, generat din stilurile site-ului.
+ * Selectorii [class*="-Nume"] folosesc numele componentelor Decap; versiunea Decap este fixata
+ * in index.html, asa ca raman stabili. La actualizarea Decap verifica aspectul.
+ */
+html,
+body {
+  -webkit-text-size-adjust: 100%;
+}
 
-  /* campurile si butoanele mai usor de atins cu degetul */
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+}
+
+body button,
+body input,
+body textarea,
+body select,
+body label,
+body p,
+body a,
+body li,
+body [class*="-DropdownButton"],
+body [class*="-singleValue"] {
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+}
+
+body h1,
+body h2,
+[class*="-CollectionTopHeading"],
+[class*="-SidebarHeading"],
+[class*="-ListCardTitle"] {
+  font-family: "Playfair Display", Georgia, serif !important;
+  color: var(--text) !important;
+}
+
+/* ---------- antet ---------- */
+[class*="-AppHeader-"],
+[class*="-ToolbarContainer"] {
+  background: color-mix(in srgb, var(--bg) 92%, transparent) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+[class*="-AppHeaderContent"]::before {
+  content: "DANMAN";
+  align-self: center;
+  flex-shrink: 0;
+  padding: 10px 24px 10px 52px;
+  background: url("/img/brand/logo-mark.webp") left center / 42px 42px no-repeat;
+  font: 700 1.15rem "Playfair Display", Georgia, serif;
+  color: var(--text);
+}
+
+[class*="-AppHeaderNavLink"],
+[class*="-AppHeaderNavList"] button,
+[class*="-AppHeaderNavList"] a {
+  color: var(--muted) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[class*="-AppHeaderNavList"] a[class*="Active"],
+[class*="-AppHeaderNavList"] a.header-link-active,
+[class*="-AppHeaderNavList"] a:hover,
+[class*="-AppHeaderNavList"] button:hover,
+[class*="-AppHeaderSiteLink"] {
+  color: var(--accent) !important;
+}
+
+/* ---------- butoane ---------- */
+[class*="-AppHeaderActions"] [class*="-StyledDropdownButton"],
+[class*="-ToolbarDropdown"] [class*="-StyledDropdownButton"],
+[class*="-CollectionTopNewButton"],
+[class*="-AddButton"],
+[class*="-PublishButton"],
+[class*="-PublishedToolbarButton"],
+[class*="-LoginButton"] {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+
+[class*="-CollectionTopNewButton"]:hover,
+[class*="-AddButton"]:hover,
+[class*="-LoginButton"]:hover {
+  background: var(--accent-2) !important;
+}
+
+[class*="-DeleteButton"],
+[class*="-FileWidgetButton"] {
+  border-radius: 999px !important;
+}
+
+/* accentele albastre ale Decap devin nuanta de lemn a site-ului */
+[class*="-AppHeaderNavList"] svg,
+[class*="-ViewControlsButton"],
+[class*="-ViewControlsButton"] svg,
+[class*="-EditorToggle"],
+[class*="-PreviewLink"],
+[class*="-PreviewLink"] svg,
+[class*="-PreviewButtonContainer"] {
+  color: var(--accent) !important;
+}
+
+[class*="-FileWidgetButton-"] {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+[class*="-StyledListItemTopBar"] {
+  background: var(--accent-soft) !important;
+}
+
+[class*="-SearchContainer"] [class*="-InputContainer"] {
+  background: var(--bg) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* ---------- carduri si meniu lateral ---------- */
+[class*="-SidebarContainer"],
+[class*="-CollectionTopContainer"],
+[class*="-ListCard-"],
+[class*="-ControlPaneContainer"] [class*="-listControlItem"] {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+[class*="-SidebarNavLink"] {
+  border-left: 0 !important;
+  border-radius: var(--radius);
+  margin: 2px 8px;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+}
+
+[class*="-SidebarNavLink"]:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+[class*="-SidebarNavLink"].sidebar-active {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+
+/* liste ca in catalogul site-ului */
+[class*="-CardsGrid"]:has(a[href*="/collections/products"]),
+[class*="-CardsGrid"]:has(a[href*="/collections/projects"]),
+[class*="-CardsGrid"]:has(a[href*="/collections/blog"]) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: 0 !important;
+}
+
+:is([class*="-CardsGrid"]:has(a[href*="/collections/products"]),
+  [class*="-CardsGrid"]:has(a[href*="/collections/projects"]),
+  [class*="-CardsGrid"]:has(a[href*="/collections/blog"])) > li {
+  width: auto !important;
+  margin: 0 !important;
+  overflow: hidden;
+}
+
+[class*="-ListCardLink"]:is([href*="/collections/products"], [href*="/collections/projects"], [href*="/collections/blog"]) {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  max-width: 100% !important;
+  padding: 0 0 1rem !important;
+  opacity: var(--card-opacity, 1);
+}
+
+[class*="-ListCardLink"]:is([href*="/collections/products"], [href*="/collections/projects"], [href*="/collections/blog"]):hover {
+  background: var(--accent-soft) !important;
+}
+
+[class*="-ListCardLink"]:is([href*="/collections/products"], [href*="/collections/projects"], [href*="/collections/blog"])::before {
+  content: var(--no-thumb, "Poza apare după publicare");
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--bg) var(--thumb, none) center / contain no-repeat;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+[class*="-ListCardLink"]:is([href*="/collections/products"], [href*="/collections/projects"], [href*="/collections/blog"])::after {
+  content: var(--price, "");
+  padding: 0 1rem;
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+[class*="-ListCardLink"]:is([href*="/collections/products"], [href*="/collections/projects"], [href*="/collections/blog"])
+  [class*="-ListCardTitle"] {
+  display: block;
+  margin: 0;
+  padding: 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+[class*="-ListCardLink"]:is([href*="/collections/products"], [href*="/collections/projects"], [href*="/collections/blog"])
+  [class*="-ListCardTitle"]::before {
+  content: var(--badge, "Nou");
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.4rem;
+  padding: 0.2rem 0.58rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 700 0.75rem "Plus Jakarta Sans", sans-serif;
+}
+
+/* ---------- formular ---------- */
+[class*="-NoPreviewContainer"],
+[class*="-ControlPaneContainer"],
+[class*="-Editor"] {
+  background: var(--bg) !important;
+}
+
+[class*="-FieldLabel"] {
+  background: transparent !important;
+  color: var(--text) !important;
+  padding-left: 0 !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+}
+
+[class*="-ControlContainer"] input[type="text"],
+[class*="-ControlContainer"] input[type="number"],
+[class*="-ControlContainer"] textarea,
+[class*="-ControlContainer"] [class$="-control"] {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+[class*="-ControlContainer"] :is(input, textarea):focus {
+  border-color: var(--accent) !important;
+  outline: 2px solid var(--accent-soft);
+}
+
+[class*="-ControlHint"] {
+  color: var(--muted) !important;
+}
+
+[class*="-TopBarContainer"] {
+  background: var(--accent-soft) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* ---------- telefon si tableta ---------- */
+@media (max-width: 800px) {
+  /* previne zoom-ul automat pe iOS */
   input,
   textarea,
   select,
   button {
-    font-size: 16px !important; /* previne zoom-ul automat pe iOS */
+    font-size: 16px !important;
   }
 
   button {
     min-height: 40px;
   }
 
-  /* listele de imagini: miniaturi mai mici, sa incapa pe ecran */
   img {
     max-width: 100%;
     height: auto;
+  }
+
+  [class*="-AppHeaderContent"]::before {
+    display: none;
+  }
+
+  /* Decap forteaza 800px latime in editor; pe telefon il facem sa incapa pe ecran */
+  [class*="-EditorContainer"],
+  [class*="-ToolbarContainer"] {
+    min-width: 0 !important;
+    max-width: 100vw;
+  }
+
+  [class*="-ToolbarSectionMeta"],
+  [class*="-ToolbarSubSectionLast"],
+  [class*="-ViewControls"]:not([class*="-ViewControlsS"]):not([class*="-ViewControlsB"]) {
+    display: none !important;
+  }
+
+  [class*="-ToolbarSectionBackLink"] {
+    min-width: 0;
+    padding: 0 8px !important;
+  }
+
+  [class*="-BackCollection"],
+  [class*="-BackStatus"] {
+    display: none;
+  }
+
+  [class*="-ToolbarSectionMain"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0 6px !important;
+    justify-content: flex-end !important;
+  }
+
+  [class*="-ToolbarContainer"] button {
+    font-size: 14px !important;
+    padding: 0 12px !important;
+  }
+
+  [class*="-NoPreviewContainer"],
+  [class*="-ControlPaneContainer"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  [class*="-ControlPaneContainer"] {
+    padding: 8px !important;
+  }
+
+  [class*="-CardsGrid"]:has(a[href*="/collections/products"]),
+  [class*="-CardsGrid"]:has(a[href*="/collections/projects"]),
+  [class*="-CardsGrid"]:has(a[href*="/collections/blog"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
   }
 }

@@ -98,6 +98,12 @@ export const responsiveImage = (path: string | undefined | null): ResponsiveImag
   };
 };
 
+/** Cea mai mica varianta, pentru miniaturi (ex. cardurile din admin). */
+export const thumbnailUrl = (path: string) => {
+  const variants = loadManifest()[toDecodedPath(path)]?.variants ?? [];
+  return [...variants].sort((a, b) => a.w - b.w)[0]?.src ?? toUrlPath(path);
+};
+
 /** URL absolut, util pentru OpenGraph si JSON-LD (foloseste varianta optimizata). */
 export const absoluteImageUrl = (path: string | undefined | null, domain: string) =>
   new URL(responsiveImage(path).src, domain).toString();
