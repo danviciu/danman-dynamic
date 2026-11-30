@@ -167,7 +167,7 @@ const csp = [
           ))}
         </div>
       </div>
-      <p class="container footer-copy">© {new Date().getFullYear()} {site.brandName}</p>
+      <p class="container footer-copy">© {new Date().getFullYear()} {site.brandName} · <a class="footer-legal" href="/confidentialitate/">Confidențialitate</a></p>
     </footer>
 
     <script>
@@ -236,6 +236,11 @@ const csp = [
     display: block;
     color: var(--muted);
     padding: 0.15rem 0;
+  }
+
+  .footer-copy .footer-legal {
+    display: inline;
+    text-decoration: underline;
   }
 
   .footer-copy {
