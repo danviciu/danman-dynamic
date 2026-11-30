@@ -52,11 +52,15 @@
   "social": [
     {
       "name": "Facebook",
-      "url": "https://facebook.com/danman.ro"
+      "url": "https://www.facebook.com/danmanbrasov"
     },
     {
       "name": "Instagram",
-      "url": "https://instagram.com/danman.ro"
+      "url": "https://www.instagram.com/danmanbrasov/"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@danmanbrasov"
     }
   ],
   "seo": {

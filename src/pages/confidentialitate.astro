@@ -1,0 +1,94 @@
+---
+// Politica de confidentialitate a instrumentului „Dan Social Posting” (ceruta de Google si Meta).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import PageIntro from "../components/PageIntro.astro";
+import site from "../data/site.json";
+
+const operator = "LOUDO";
+const email = site.email;
+const title = "Politica de confidențialitate – Dan Social Posting";
+---
+
+<BaseLayout
+  title={`${title}${site.seo.titleSuffix}`}
+  description="Politica de confidențialitate pentru Dan Social Posting, instrumentul intern folosit pentru publicarea postărilor pe conturile DanMan și Dance Pro."
+  canonicalPath="/confidentialitate/"
+>
+  <Breadcrumbs items={[{ label: "Confidențialitate", href: "/confidentialitate/" }]} />
+  <PageIntro title={title} lead="Ultima actualizare: 30 noiembrie 2026" />
+
+  <article class="card">
+    <div class="card-content policy">
+      <h2>Cine suntem</h2>
+      <p>
+        „Dan Social Posting” este un instrument intern folosit de {operator} pentru a publica postări pe
+        conturile noastre: DanMan (danmanbrasov) și Dance Pro (danceproro), pe YouTube, Facebook și Instagram.
+        Nu este un serviciu pentru public: nimeni din afara echipei noastre nu se conectează la el.
+      </p>
+
+      <h2>Ce date folosim</h2>
+      <p>Doar date ale propriilor noastre conturi:</p>
+      <ul>
+        <li>YouTube: numele și ID-ul canalului, încărcarea videoclipurilor noastre, statisticile videoclipurilor noastre;</li>
+        <li>Facebook și Instagram: paginile și conturile noastre, publicarea postărilor noastre, statisticile lor.</li>
+      </ul>
+      <p>Nu colectăm date despre persoanele care ne urmăresc, comentează sau ne vizitează paginile.</p>
+
+      <h2>Unde le păstrăm</h2>
+      <p>
+        Cheile de acces (tokenurile) sunt păstrate pe un calculator privat, cu acces restricționat.
+        Nu le vindem, nu le dăm altcuiva și nu le folosim pentru reclame.
+      </p>
+
+      <h2>Google</h2>
+      <p>
+        Folosirea și transferul informațiilor primite de la API-urile Google respectă
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        inclusiv cerințele de utilizare limitată (Limited Use). Instrumentul folosește YouTube API Services; se aplică și
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Politica de confidențialitate Google</a>.
+      </p>
+
+      <h2>Cum retragi accesul</h2>
+      <p>
+        Accesul se poate retrage oricând din
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>
+        (Google/YouTube) și din setările Facebook, la „Aplicații și site-uri web”. După retragere, cheile nu mai funcționează și le ștergem.
+      </p>
+
+      <h2>Ștergerea datelor</h2>
+      <p>
+        Pentru ștergere, scrie-ne la <a href={`mailto:${email}`}>{email}</a>; ștergem cheile și datele în cel mult 30 de zile.
+      </p>
+
+      <h2>Contact</h2>
+      <p>{operator} · <a href={`mailto:${email}`}>{email}</a></p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .policy {
+    max-width: 760px;
+  }
+
+  .policy h2 {
+    margin: 1.4rem 0 0.4rem;
+  }
+
+  .policy h2:first-child {
+    margin-top: 0;
+  }
+
+  .policy ul {
+    margin: 0.4rem 0 0.8rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  .policy a {
+    color: var(--accent);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+</style>
